@@ -134,27 +134,6 @@ end
 //assign phase_inc_scaled = FCW_reg; 
 
 
-//always @(posedge(clk)) begin
-//    if (reset == 1) begin
-//        phase_reg <= 0;
-//        phase_out <= 0;
-//        data_vld <= 0;
-//    end
-//    else begin
-//        data_vld <= 1;
-//        FCW_reg <= FCW;
-//        if (phase_vld == 1) begin
-//            phase_reg <= add_phase;
-//        end
-//        else begin
-//            if ((phase_reg + phase_inc_scaled) < POS_PI_BOUNDARY) 
-//                phase_reg <= phase_reg + phase_inc_scaled;
-//            else
-//                phase_reg <= NEG_PI_BOUNDARY;
-//            end
-//        phase_out <= phase_reg;
-//    end
-//end
 
 
 endmodule
