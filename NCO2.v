@@ -9,39 +9,21 @@ module NCO2 #(
     input wire [25:0] freq,
     input wire [WIDTH-1 : 0] add_phase,
     input wire phase_vld, 
-    output reg signed [WIDTH-1 : 0] phase_out, // 24 bits
+    output reg signed [WIDTH-1 : 0] phase_out,
     output reg data_vld
     );
     
-reg signed [WIDTH-1:0] phase_reg; // 24 bits
-//localparam signed POS_PI_BOUNDARY = 16'sb0110010010001000; // +pi
-//localparam signed NEG_PI_BOUNDARY = 16'sb1001101101111000; // -pi
-
-//localparam signed POS_PI_BOUNDARY = 24'sb001000000000000000000000; // +1 = +pi scaled
-//localparam signed NEG_PI_BOUNDARY = 24'sb111000000000000000000000; // -1 = -pi scaled
-
-
-wire signed [WIDTH-1:0] phase_inc_scaled; // 24 bits 
+reg signed [WIDTH-1:0] phase_reg; 
+wire signed [WIDTH-1:0] phase_inc_scaled; 
 
 
 // Calculate required FCW from freq
-//wire [49:0] temp; // Allows up to 50Mhz with 24 bits
-//wire [23:0] FCW;
-//wire [27:0] round;
 reg [23:0] FCW_reg;
 
-////assign temp = $unsigned(freq) * 2**(WIDTH-3);
-//assign temp = freq * 2**(WIDTH-3);
-//assign round = (2*temp) % CLK_FREQ;
-
-
-//assign FCW = (round >= CLK_FREQ/2) ? (2*temp/CLK_FREQ+1) :
-//              (2*temp/CLK_FREQ);
 
 reg [49:0] temp_reg;
 reg [49:0] temp2_reg;
 reg [27:0] round_reg;
-
 
 
 always @(posedge(clk)) begin
@@ -70,10 +52,6 @@ end
 // =====================================================
 
 
-
-
-///////////////////////////////////////
-
 // Phase boundaries
 localparam signed [WIDTH-1:0] POS_PI_BOUNDARY = 24'sh200000;
 localparam signed [WIDTH-1:0] NEG_PI_BOUNDARY = 24'shE00000;
@@ -81,10 +59,6 @@ localparam signed [WIDTH-1:0] NEG_PI_BOUNDARY = 24'shE00000;
 // One complete revolution (2*pi)
 localparam signed [WIDTH:0] TWO_PI = 25'sh400000;
 
-// Signed phase increment
-
-
-// Extended phase sum
 wire signed [WIDTH:0] phase_next;
 
 assign phase_inc_scaled = FCW_reg;
@@ -95,18 +69,15 @@ assign phase_next =
 
 
 always @(posedge clk) begin
-
     if (reset) begin
         phase_reg <= 0;
         phase_out <= 0;
         data_vld <= 0;
-//        FCW_reg <= 0;
     end
 
     else begin
 
         data_vld <= 1;
-//        FCW_reg <= FCW;
 
         if (phase_vld) begin
             phase_reg <= add_phase;
@@ -129,11 +100,6 @@ always @(posedge clk) begin
 
     end
 end
-
-
-//assign phase_inc_scaled = FCW_reg; 
-
-
 
 
 endmodule

@@ -18,9 +18,7 @@ module mapper #(
     
 localparam integer CLKS_PER_SYMBOL = (2 * CLK_FREQ) / BITRATE;
 localparam integer TIMER_WIDTH = (CLKS_PER_SYMBOL <= 1) ? 1 : $clog2(CLKS_PER_SYMBOL);
-   
-//reg [WORD_WIDTH-1:0] data_in_reg;
-//reg [1:0] counter;
+
 
 reg [WORD_WIDTH-1:0] shift_reg;
 reg [1:0] symbol_count;
@@ -28,10 +26,8 @@ reg [TIMER_WIDTH-1:0] symbol_timer;
 reg busy;
 reg pattern_vld;
    
-   
-    
+       
 reg [1:0] bit_pattern;
-//reg [23:0] phase;
 reg [4:0] register_1;
 reg [4:0] register_2;
 
@@ -41,7 +37,7 @@ reg vld_reg3;
 
 
 
-
+// Synchronizer between UART module and mapper if different clock domains are used
 always @(posedge clk) begin
     if (reset) begin
         vld_reg1 <= 0;
@@ -57,25 +53,24 @@ end
 
 
 
+// process 8-bit word into timed bit pairs changing at BITRATE/2
 always @(posedge clk) begin
     if (reset) begin
-        shift_reg    <= 0;
-        bit_pattern  <= 0;
+        shift_reg <= 0;
+        bit_pattern <= 0;
         symbol_count <= 0;
         symbol_timer <= 0;
-        busy         <= 0;
-        pattern_vld  <= 0;
+        busy <= 0;
+        pattern_vld <= 0;
     end
     else begin
         pattern_vld <= 0;
 
-        // Capture a new 8-bit word from UART
-//        if (data_vld && !busy) begin
         if (vld_reg3 && !busy) begin
-            shift_reg    <= data_in;
+            shift_reg <= data_in;
             symbol_count <= 0;
             symbol_timer <= 0;
-            busy         <= 1;
+            busy <= 1;
         end
 
         // Process the four 2-bit symbols
@@ -107,40 +102,14 @@ always @(posedge clk) begin
     end
 end
    
-   
 
 
-
-
-//always @(posedge(clk)) begin
-//    if (reset == 1) begin
-//        data_in_reg <= 0;
-//    end
-//    else begin
-//        if (data_vld == 1) begin
-//            data_in_reg <= data_in;
-//        end
-        
-//        if (counter < WORD_WIDTH) begin
-//            counter <= counter + 1;
-//            bit_pattern <= data_in_reg[counter:counter-1];
-//        end
-//    end
-//end
-
-
-
-    
+// phase_out based on bit_pattern logic 
 always @(posedge(clk)) begin
     if (reset == 1) begin
-//        phase_out <= 0;
         phase_out <= 24'b111010000000000000000000;
-//        phase <= 0;
-//        bit_pattern <= 0;
-//        phase <= 24'b111010000000000000000000;
     end
     else if (pattern_vld) begin
-//        phase_out <= phase;
         bits <= bit_pattern;
         case (bit_pattern)
             2'b11: phase_out = 24'b000010000000000000000000; // 0.25
@@ -153,6 +122,7 @@ always @(posedge(clk)) begin
 end
 
 
+// Pulse phase_vld when new phase is set
 always @(posedge(clk)) begin
     if (reset == 1) begin
         register_1 <= 0;
