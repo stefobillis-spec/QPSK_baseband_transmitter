@@ -61,10 +61,8 @@ The transmitter is organized into several functional blocks:
 PC terminal → UART receiver → QPSK symbol mapper → phase accumulator /
 NCO → CORDIC → baseband output
 
-```{=html}
-<!-- TODO: Add a clean, project-specific system-level block diagram here.
-     Suggested location: docs/images/system_architecture.png -->
-```
+<img width="1200" height="1200" alt="1" src="https://github.com/user-attachments/assets/d4028f55-08f3-4323-9364-094e283e8fd3" />
+
 ### NCO and phase representation
 
 The NCO is a central part of the design. The phase accumulator advances
