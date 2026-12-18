@@ -21,7 +21,7 @@ modulation. It lists the bit patterns and the corresponding phase shift,
 waveform pattern, and the fixed-point binary representation (Q3.21). 
 Additionally, the equation of the modulated signal and the constellation
 diagram are pictured. 
-<img width="1200" height="1200" alt="1" src="https://github.com/user-attachments/assets/097fefa2-6e31-42b4-8b8f-6518d7097e76" />
+<img width="1200" height="816" alt="2" src="https://github.com/user-attachments/assets/578ebc92-606a-4fc1-94a4-27e314990888" />
 
 The project was developed with AMD Vivado Design Suite 2024.2 and
 implemented on a Digilent Arty Z7-20 development board featuring a
@@ -87,8 +87,8 @@ symbols.
 The CORDIC IP receives the phase information and generates the
 corresponding cosine waveform. It is configured to use
 **scaled-radians** phase format, in which the signed input range maps to
-the phase interval from -π to +π. `-1`represents (-π), `0` represents `0`, 
-and `+1` represents `+π`. This representation is used by the design's phase 
+the phase interval from -π to +π. -1 represents -π, 0 represents 0, 
+and +1 represents +π. This representation is used by the design's phase 
 and frequency calculations.
 
 ### Design parameters
