@@ -256,7 +256,6 @@ resulting waveform.
 
 <img width="1653" height="547" alt="Screenshot 2026-12-16 194913" src="https://github.com/user-attachments/assets/f3839c20-9381-43ef-bcfb-cae3e86cf2d0" />
 
-<img width="2046" height="1060" alt="Screenshot 2026-12-17 220215" src="https://github.com/user-attachments/assets/18c18b98-196f-406d-aefd-9552e37eb332" />
 
 
 ------------------------------------------------------------------------
@@ -269,7 +268,7 @@ The source files are organized into the following main locations:
 -   `UART module (3rd Party)/` --- External source files used by the
     project.
 -   `*.xdc` --- Pin and timing constraints for the reference board.
--   `THIRD_PARTY_NOTICES.md` --- Third-party source attributions and
+-   `THIRD_PARTY_ATTRIBUTIONS.md` --- Third-party source attributions and
     licensing information.
 -   `LICENSE` --- License for the original work in this repository.
 
@@ -283,7 +282,7 @@ educational material, and AI-generated code from external sources.
 Third-party material is not covered by the license for the author's
 original work unless its respective license permits it.
 
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for complete
+See [`THIRD_PARTY_ATTRIBUTIONS.md`](THIRD_PARTY_ATTRIBUTIONS.md) for complete
 attribution, source links, modification information, and applicable
 licensing information.
 
@@ -301,4 +300,4 @@ See [`LICENSE`](LICENSE) for the full license text.
 
 Third-party source code and other external material remain subject to
 their respective licenses and terms. See
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for details.
+[`THIRD_PARTY_ATTRIBUTIONS.md`](THIRD_PARTY_NATTRIBUTIONS.md) for details.
