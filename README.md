@@ -16,6 +16,13 @@ AMD/Xilinx CORDIC IP. Rather than relying on a pre-built QPSK modulator,
 the project implements the data-to-phase control path in RTL and
 integrates the individual modules into a complete FPGA design.
 
+The following figure shows the mathematical characteristics of QPSK
+modulation. It lists the bit patterns and the corresponding phase shift,
+waveform pattern, and the fixed-point binary representation (Q3.21). 
+Additionally, the equation of the modulated signal and the constellation
+diagram are pictured. 
+<img width="1200" height="1200" alt="2" src="https://github.com/user-attachments/assets/eef84705-0436-45a0-aaa0-b5772bbc1804" />
+
 The project was developed with AMD Vivado Design Suite 2024.2 and
 implemented on a Digilent Arty Z7-20 development board featuring a
 Zynq-7000 SoC. The design uses the programmable logic (PL); it does not
@@ -33,10 +40,9 @@ require the Zynq processing system or Vitis.
     Analyzer (ILA)
 -   Hardware testing on a Digilent Arty Z7-20 FPGA
 
-```{=html}
-<!-- TODO: Add a representative hardware photo or a short demo GIF/video here.
-     Suggested location: docs/images/fpga_hardware.jpg -->
-```
+<img width="1860" height="1399" alt="IMG20261216201351 1" src="https://github.com/user-attachments/assets/5639e7b1-b87a-49b5-aeff-563d0abac505" />
+
+
 ## Architecture
 
 The transmitter is organized into several functional blocks:
@@ -81,9 +87,9 @@ symbols.
 The CORDIC IP receives the phase information and generates the
 corresponding cosine waveform. It is configured to use
 **scaled-radians** phase format, in which the signed input range maps to
-the phase interval from (-`\pi`{=tex}) to (+`\pi`{=tex}): `-1`
-represents (-π), `0` represents `0`, and `+1` represents `+π`. This
-representation is used by the design's phase and frequency calculations.
+the phase interval from -π to +π. `-1`represents (-π), `0` represents `0`, 
+and `+1` represents `+π`. This representation is used by the design's phase 
+and frequency calculations.
 
 ### Design parameters
 
@@ -143,13 +149,8 @@ Pmod adapter is used to connect the PC's serial terminal to the UART
 implemented in the FPGA fabric.
 
 The onboard USB connection is still used to power the board and program
-the FPGA.
+the FPGA.<img width="646" height="305" alt="Screenshot 2026-12-16 212512" src="https://github.com/user-attachments/assets/cb78de6a-c4e5-4248-92be-05a61cf33ac7" />
 
-```{=html}
-<!-- TODO: Replace the old hardware image with a clear photo showing the Arty Z7-20,
-     the USB-to-UART Pmod, and the relevant cable connections.
-     Suggested location: docs/images/hardware_setup.jpg -->
-```
 
 ------------------------------------------------------------------------
 
@@ -169,11 +170,9 @@ the FPGA.
 After adding the source files, the Design Sources hierarchy should
 contain the project RTL and UART source files.
 
-```{=html}
-<!-- TODO: Replace the old hierarchy screenshot with an up-to-date Vivado Design Sources
-     screenshot that shows the files used in the current project.
-     Suggested location: docs/images/vivado_sources.png -->
-```
+<img width="646" height="305" alt="Screenshot 2026-12-16 212512" src="https://github.com/user-attachments/assets/58a68cf3-2abf-4f87-b600-b238c8f89d14" />
+
+
 *Note: In an earlier version of the project, `Debouncer.vhd` was named
 `Top.vhd`. If an old screenshot still shows `Top.vhd`, it refers to the
 debouncer module.*
@@ -184,10 +183,8 @@ debouncer module.*
 2.  Add the required RTL modules and IP cores.
 3.  Connect the modules according to the project architecture.
 
-```{=html}
-<!-- TODO: Add the correct, readable Vivado block-design screenshot.
-     Suggested location: docs/images/vivado_block_design.png -->
-```
+<img width="1690" height="372" alt="Screenshot 2026-12-16 191525" src="https://github.com/user-attachments/assets/9189ff04-b0df-4a9f-acf4-e4b957c1e32f" />
+
 Add and configure a Clocking Wizard connected to the board's clock
 source. Configure the external interfaces and board connections as
 follows:
@@ -247,13 +244,8 @@ event or the mapper's `phase_vld` signal. Inspect the received byte, the
 sequence of 2-bit symbol pairs, the corresponding phase updates, and the
 resulting waveform.
 
-```{=html}
-<!-- TODO: Add annotated ILA screenshots showing the UART input, symbol pairs,
-     phase updates, and generated waveform.
-     Suggested locations:
-       docs/images/ila_symbol_mapping.png
-       docs/images/ila_output_waveform.png -->
-```
+<img width="1653" height="547" alt="Screenshot 2026-12-16 194913" src="https://github.com/user-attachments/assets/f3839c20-9381-43ef-bcfb-cae3e86cf2d0" />
+
 ```{=html}
 <!-- TODO: Add a short hardware demonstration video or GIF showing data being
      entered in the PC terminal and the FPGA output responding.
